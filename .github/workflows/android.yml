@@ -21,15 +21,13 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-
-      - name: Install Android components
-        run: |
-          yes | sdkmanager --licenses
-          sdkmanager \
-            "platforms;android-32" \
-            "build-tools;32.0.0" \
-            "ndk;26.1.10909125" \
-            "cmake;3.22.1"
+        with:
+          accept-android-sdk-licenses: true
+          packages: |
+            platforms;android-32
+            build-tools;32.0.0
+            ndk;26.1.10909125
+            cmake;3.22.1
 
       - name: Build debug APK
         run: |
